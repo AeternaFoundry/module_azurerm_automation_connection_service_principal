@@ -11,6 +11,11 @@ Required:
     - tenant_id
 Optional:
     - description
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     subscription_id         = string
     tenant_id               = string
     description             = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
